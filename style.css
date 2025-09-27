@@ -1,0 +1,885 @@
+* {
+  margin: 0;
+  padding: 0;
+  font-family: va;
+  border: border-box;
+}
+
+.varela-round-regular {
+  font-family: "Varela Round", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+.open-sans-font {
+  font-family: "Open Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500; /* value from 300 to 800 */
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+.raleway-font {
+  font-family: "Raleway", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500; /* value from 100 to 900 */
+  font-style: normal;
+}
+.montserrat-font {
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500; /*value from 100 to 900 */
+  font-style: normal;
+}
+
+/* Navbar */
+.navbar {
+  position: relative; /* relative → absolute */
+  top: 0; /* top pe fix karna */
+  left: 0;
+  width: 100%; /* full width cover kare */
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 2rem;
+  gap: 20px;
+  color: white;
+  background: transparent;
+  z-index: 10; /* image ke upar */
+}
+/* Wrap navbar and its background */
+.navbar-wrapper {
+  position: relative; /* This container holds background and navbar */
+  width: 100%;
+  height: 80vh; /* Set height as per background images */
+}
+.navbar img {
+  height: 50px;
+  width: auto;
+  display: block !important;
+  max-height: 50px !important;
+  width: auto !important;
+  z-index: 10 !important;
+  position: relative !important;
+}
+.navbar a {
+  text-decoration: none;
+  color: #f9f9f9;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.navbar a::after {
+  content: ""; /* Empty content - hum line banayenge */
+  position: absolute; /* Parent link ke relative position hoga */
+  width: 0; /* Start mein line ki width ZERO hai */
+  height: 2px; /* Line ki height 2 pixels hai */
+  bottom: -2px; /* Link ke neeche 2px niche line ayegi */
+  left: 0; /* Line left side se start hogi */
+  background-color: #f9f9f9; /* Line ka color light grey */
+  transition: width 0.3s ease; /* Width change animation 0.3 seconds ka */
+}
+.navbar a:hover::after {
+  width: 100%;
+}
+.navbar i {
+  font-size: 1.5rem;
+  margin-left: auto;
+  color: #dd9933;
+  font-size: 1.95rem;
+}
+.navbar button {
+  background-color: #1e83ec;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+}
+/* Background slider container */
+.navbar-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80vh; /* height to match navbar */
+  z-index: 1;
+  overflow: hidden;
+}
+.navbar-background img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+.navbar-background img.active {
+  opacity: 1;
+}
+/* Hide toggle on desktop */
+.menu-toggle {
+  display: none;
+  font-size: 2rem;
+  color: #f9f9f9;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  /* Navbar top row (logo + bars in one line) */
+  .navbar {
+    flex-direction: row;
+    text-align: center;
+    justify-content: space-between; /* logo left, bars right */
+    align-items: center;
+    flex-wrap: nowrap;
+    padding: 1rem;
+    background-color: #e6e6e6 !important; /* grey transparent */
+    position: relative;
+    z-index: 5;
+  }
+.navbar-background {
+    z-index: 1;
+  }
+  /* Hide all nav links & button by default */
+  .navbar a,
+  .navbar button,
+  .navbar i:not(.menu-toggle) {
+    display: none;
+  }
+
+  /* When active, show links in column below */
+  .navbar.active {
+    flex-direction: column;
+    align-items: flex-start;
+    color: #e6e6e6;
+    background-color: #1e83ec !important; 
+  }
+
+  .navbar.active a,
+  .navbar.active button,
+  .navbar.active i:not(.menu-toggle) {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 5px 0;
+  }
+
+  /* Show bars icon only on mobile */
+  .menu-toggle {
+    display: block;
+    right: 15px;
+    font-size: 2rem;
+    color: #f9f9f9;
+    cursor: pointer;
+    margin-left: auto;
+  }
+  .menu-toggle, 
+  .navbar img {
+    z-index: 10;
+    position: absolute;
+    top: 15px;
+  }
+  .navbar img {
+    left: 15px;
+  }
+}
+
+/* About Us */
+.about {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.about h2 {
+  color: #1e83ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 900;
+  padding-top: 2%;
+  padding-bottom: 2%;
+}
+.about p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000000;
+}
+.about button {
+  text-transform: uppercase;
+  border-radius: 30px;
+  padding: 10px;
+  color: #1f1f1f;
+  border: 2px solid #676767;
+  background: white;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 2%;
+}
+.about button:hover {
+  border: 2px solid #1f1f1f;
+  font-weight: 550;
+}
+.hover-container {
+  position: relative;
+  overflow: hidden;
+  width: 23%;              /* 4 cards in one row (desktop) */
+  border-radius: 15px;
+  margin: 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.hover-container img {
+  width: 100%;
+  height: 450px;
+  border-radius: 15px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(29, 110, 211, 0.5);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+}
+.hover-container i,
+.hover-container h3 {
+  position: static;  /* remove absolute */
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+  margin-bottom: 0.3rem;
+}
+.hover-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  width: 90%;
+  z-index: 2;
+  padding: 10px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.hover-container:hover img {
+  transform: scale(1.1);
+}
+.hover-container:hover .hover-overlay {
+  opacity: 1;
+}
+.hover-container:hover .hover-text {
+  opacity: 1;
+}
+@media (max-width: 992px) {
+  .hover-container {
+    width: 48%;   /* 2 cards per row (tablet) */
+  }
+}
+@media (max-width: 768px) {
+  .hover-container {
+    width: 100%;  /* 1 card per row (mobile) */
+  }
+  .hover-container img {
+    height: auto;
+  }
+}
+
+/* Our Potential */
+.potential {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background-color: #e6e6e6;
+}
+.potential h2 {
+  color: #1e83ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 900;
+  padding-top: 2%;
+  padding-bottom: 2%;
+}
+.potent {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 40%;
+}
+.potential1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 10px 0;
+  width: 100%;
+  padding: 8%;
+}
+.potential1 h3 {
+  color: #dd9933;
+  font-size: 2.5rem;
+  margin: 0 10px;
+  font-weight: 700;
+}
+.potential1 p {
+  color: #000000;
+  margin: 0 10px;
+  font-weight: normal;
+}
+@media (max-width: 1200px) {
+  .potent {
+    gap: 30%;
+  }
+}
+@media (max-width: 992px) {
+  .potent {
+    gap: 20%;
+  }
+  .potential1 h3 {
+    font-size: 2.2rem;
+  }
+}
+@media (max-width: 768px) {
+  .potent {
+    flex-direction: column;
+    gap: 0;
+  }
+  .potential1 {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 30px 5%;
+    width: 100%;
+    gap: 20px;
+  }
+  .potential1 h3 {
+    font-size: 2rem;
+  }
+  .potential1 p {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 576px) {
+  .potential1 {
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px 5%;
+  }
+  .potential1 h3 {
+    font-size: 1.8rem;
+  }
+  .potential h2 {
+    font-size: 1.5rem;
+    padding: 15px 0;
+  }
+}
+@media (max-width: 400px) {
+  .potential1 h3 {
+    font-size: 1.5rem;
+  }
+  .potential1 p {
+    font-size: 0.8rem;
+  }
+}
+
+/* From Our Latest Blogs */
+.blog {
+  background-color: #f9f9f9;
+  padding: 2%;
+}
+.blog h2 {
+  color: #1e83ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 900;
+  padding-top: 2%;
+  padding-bottom: 2%;
+}
+.blog .card {
+  border: none;
+  box-shadow: none;
+  gap: 5%;
+}
+.myBlogs .card-body h2 {
+  color: #1f1f1f;
+}
+.myBlogs .card-body p {
+  color: #676767;
+}
+.myBlogs .card-body h6 {
+  color: #494949;
+  font-weight: 300;
+}
+.myBlogs .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.myBlogs .card-body a {
+  color: #1e83ec;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.myBlogs .card-body a::after {
+  content: ""; /* Empty content - hum line banayenge */
+  position: absolute; /* Parent link ke relative position hoga */
+  width: 0; /* Start mein line ki width ZERO hai */
+  height: 2px; /* Line ki height 2 pixels hai */
+  bottom: -2px; /* Link ke neeche 2px niche line ayegi */
+  left: 0; /* Line left side se start hogi */
+  background-color: #1e83ec; /* Line ka color light grey */
+  transition: width 0.3s ease; /* Width change animation 0.3 seconds ka */
+}
+.myBlogs .card-body a:hover::after {
+  width: 100%;
+}
+.myBlogs .card {
+  overflow: hidden; /* image bahar na nikle */
+}
+.myBlogs .card img {
+  transition: transform 0.4s ease; /* smooth zoom */
+}
+.myBlogs .card:hover img {
+  transform: scale(1.1); /* sirf image zoom hogi */
+}
+
+/* Read more */
+.read {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9f9f9;
+}
+.read button {
+  text-transform: uppercase;
+  border-radius: 30px;
+  padding: 10px 20px;
+  color: #1f1f1f;
+  border: 2px solid #676767;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 5%;
+}
+.read button:hover {
+  border: 2px solid #1f1f1f;
+  font-weight: 650;
+}
+
+/* Event Gallery */
+.events h2 {
+  color: #1e83ec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 900;
+  padding-top: 2%;
+  padding-bottom: 2%;
+}
+.events .card {
+  border: none;
+  box-shadow: none;
+}
+.carousel-inner {
+  margin-bottom: 5%;
+}
+.carousel-item .row {
+  display: flex;
+  justify-content: center;
+  gap: 1%;
+}
+.card-body button {
+  text-transform: uppercase;
+  align-self: flex-start;
+  border-radius: 30px;
+  padding: 10px 20px;
+  color: #1f1f1f;
+  border: 2px solid #676767;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.card-body button:hover {
+  border: 2px solid #1f1f1f;
+  font-weight: 650;
+}
+
+/* Imtiaz Careers */
+.career {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2%;
+}
+.career1 {
+  flex: 1.2; /* let this item grow and take equal available space compared to other flex items*/
+}
+.career1 h2 {
+  color: #1e83ec;
+  font-weight: 900;
+  padding-top: 2%;
+  padding-bottom: 2%;
+}
+.career1 button {
+  text-transform: uppercase;
+  align-self: flex-start;
+  border-radius: 30px;
+  padding: 10px 20px;
+  color: #1f1f1f;
+  border: 2px solid #676767;
+  background: white;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.career1 button:hover {
+  border: 2px solid #1f1f1f;
+  font-weight: 650;
+}
+.career2 {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
+}
+.career2 img {
+  max-width: 100%;
+  height: auto;
+  padding: 10%;
+}
+@media (max-width: 768px) {
+  .career {
+    flex-direction: column;
+    text-align: center;
+  }
+  .career1 button {
+    align-self: center;
+  }
+  .career2 {
+    margin-top: 20px;
+  }
+}
+
+/* Contact Us */
+.contact {
+  margin-top: 3%;
+}
+.contact h2 {
+  color: #1e83ec;
+  font-weight: 900;
+  padding: 2%;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form label {
+  text-transform: capitalize;
+}
+.part1 {
+  display: flex;
+  flex-direction: row;
+  gap: 5%;
+  width: 100%;
+  margin-bottom: 2%;
+}
+.labelStyling {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.labelStyling input {
+  background-color: rgba(0, 0, 0, 0.035);
+  border-style: none;
+  padding: 10px;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  width: 100%;
+  outline: none;
+  border-bottom: 2px solid #898989;
+}
+.labelStyling input:focus {
+  border: none;
+  border-bottom: 2px solid #1e83ec;
+  outline: none;
+}
+.form button {
+  align-self: flex-start;
+  border-radius: 30px;
+  padding: 10px 20px;
+  color: #1e83ec;
+  border: 2px solid #1e83ec;
+  background: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.form button:hover {
+  background: #1e83ec;
+  color: white;
+}
+
+/* Brands We Carry */
+.brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 5%;
+}
+.brand h2 {
+  color: #1e83ec;
+  font-weight: 900;
+  margin: 2%;
+}
+.brands {
+  display: flex;
+  flex-direction: row;
+}
+.brand-logo {
+  width: 20%;
+  height: auto;
+  object-fit: contain;
+}
+.carousel-item {
+  width: 100%;
+  height: 100%;
+}
+.carousel-control-prev-icon {
+  background-color: #676767;
+  border-radius: 50%;
+}
+.carousel-control-next-icon {
+  background-color: #676767;
+  border-radius: 50%;
+}
+@media (max-width: 992px) {
+  .brand-logo {
+    width: 25%;
+  }
+  .d-flex.gap-5 {
+    gap: 2rem;
+  }
+}
+@media (max-width: 768px) {
+  .brand-logo {
+    width: 35%;
+  }
+  .d-flex.gap-5 {
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .carousel-indicators [data-bs-target] {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 480px) {
+  .brand-logo {
+    width: 45%;
+  }
+  .carousel-indicators [data-bs-target] {
+    width: 14px;
+    height: 14px;
+  }
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    width: 25px;
+    height: 25px;
+    background-size: 50% 50%;
+  }
+}
+
+/* Our Stores */
+.store {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.store h2 {
+  color: #1e83ec;
+  font-weight: 900;
+  margin: 2%;
+}
+.store iframe {
+  width: 100%;
+  height: 500px;
+  filter: grayscale(100%);
+}
+/* Circle overlay */
+.store::after {
+  content: "";
+  position: absolute;
+  top: 50%; /* center of map */
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  background: #dd9933;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 2s infinite;
+  z-index: 2;
+  pointer-events: none; /* map click disable na ho */
+}
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Footer content */
+.footer-content {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: flex-start;
+  padding: 5%;
+  gap: 2%;
+  background-color: #ffffff;
+  line-height: 2rem;
+}
+.footer-content img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.footer-content div {
+  flex: 1;
+  min-width: 200px;
+}
+.footer-content li {
+  list-style-type: none;
+}
+.footer-content a {
+  text-decoration: none;
+  color: #898989;
+  position: relative;
+  transition: color 0.3s ease;
+}
+.footer-content a::after {
+  content: ""; /* Empty content - hum line banayenge */
+  position: absolute; /* Parent link ke relative position hoga */
+  width: 0; /* Start mein line ki width ZERO hai */
+  height: 2px; /* Line ki height 2 pixels hai */
+  bottom: -2px; /* Link ke neeche 2px niche line ayegi */
+  left: 0; /* Line left side se start hogi */
+  background-color: #898989; /* Line ka color light grey */
+  transition: width 0.3s ease; /* Width change animation 0.3 seconds ka */
+}
+.footer-content a:hover::after {
+  width: 100%;
+}
+.footer-content h6 {
+  text-transform: uppercase;
+  color: #494949;
+}
+.footerAbout h6,
+.footerGetInTouch h6,
+.footerSiteMap h6 {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.footerAbout p,
+.footerGetInTouch li,
+.footerSiteMap li {
+  font-size: 0.95rem;
+  color: #898989;
+}
+.footerSiteMap {
+  text-transform: capitalize;
+}
+.footerAbout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-left: 3%;
+  flex: 2;
+}
+.footerGetInTouch {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.footerSiteMap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+@media (min-width: 481px) and (max-width: 768px) {
+  .footer-content {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .footer-content div {
+    width: 48%;
+  }
+}
+
+/* Footer */
+.footer {
+  background-color: #1f1f1f;
+  color: #777777;
+  padding: 5%;
+}
+.footer-part1 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.85rem;
+}
+.footer-part2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 1.5%;
+  gap: 2%;
+}
+.footer-part2 a {
+  color: #777777;
+}
+.footer-part2 a:hover {
+  color: #ffffff;
+}
